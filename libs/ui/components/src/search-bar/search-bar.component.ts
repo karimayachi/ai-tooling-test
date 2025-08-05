@@ -21,10 +21,7 @@ export class SearchBarComponent {
   constructor() {
     this.searchForm
       .get('search')
-      ?.valueChanges.pipe(
-        debounceTime(300),
-        distinctUntilChanged()
-      )
+      ?.valueChanges.pipe(debounceTime(300), distinctUntilChanged())
       .subscribe((value) => {
         this.searchChange.emit(value || '');
       });
@@ -33,4 +30,4 @@ export class SearchBarComponent {
   clearSearch() {
     this.searchForm.patchValue({ search: '' });
   }
-} 
+}

@@ -56,7 +56,7 @@ export class ArticlesService {
   // TODO: remove any
   private toHttpParams(params: any) {
     let httpParams = new HttpParams();
-    Object.getOwnPropertyNames(params).forEach(key => {
+    Object.getOwnPropertyNames(params).forEach((key) => {
       const value = params[key];
       if (value !== undefined && value !== null && value !== '') {
         httpParams = httpParams.set(key, value);
