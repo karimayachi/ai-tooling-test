@@ -18,7 +18,7 @@
             (clear)="onClearSearch()"
           ></cdt-search-box>
         </div>
-        
+
         <div class="feed-toggle">
           @if ({ listConfig: $listConfig() }; as model) {
             <ul class="nav nav-pills outline-active">
@@ -31,7 +31,10 @@
                 <a
                   data-testid="global-feed"
                   [ngClass]="{
-                    active: model.listConfig.type === 'ALL' && !model.listConfig.filters.tag && !model.listConfig.filters.search
+                    active:
+                      model.listConfig.type === 'ALL' &&
+                      !model.listConfig.filters.tag &&
+                      !model.listConfig.filters.search
                   }"
                   class="nav-link"
                   (click)="setListTo('ALL')"

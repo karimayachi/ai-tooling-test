@@ -5,6 +5,7 @@ This branch adds a comprehensive search functionality that allows users to searc
 ## Features
 
 ### Search Functionality
+
 - **Full-text search**: Search through article body, title, and description
 - **Real-time search**: Auto-search with 500ms debounce
 - **Search UI**: Clean, intuitive search box with search and clear buttons
@@ -13,6 +14,7 @@ This branch adds a comprehensive search functionality that allows users to searc
 ### Technical Implementation
 
 #### New Components
+
 - `SearchBoxComponent` in `libs/ui/components/src/search-box/`
   - Debounced input with RxJS
   - Search and clear functionality
@@ -20,19 +22,23 @@ This branch adds a comprehensive search functionality that allows users to searc
   - Signal-based state management
 
 #### Updated Models
+
 - Added `search?: string` to the `Filters` interface in `articles-list.model.ts`
 
 #### Enhanced Services
+
 - `ArticlesService.query()` now supports client-side search filtering
 - Filters articles by body, title, and description text
 - Maintains backward compatibility with existing API
 
 #### Updated Components
+
 - `HomeComponent` now includes search functionality
 - New search section above the feed toggles
 - Search state management integrated with existing article filtering
 
 #### Store Updates
+
 - `ArticlesListStore` now includes `setSearchQuery()` method
 - Properly handles search state and pagination reset on search
 
@@ -65,6 +71,7 @@ This branch adds a comprehensive search functionality that allows users to searc
 ## Testing
 
 The feature has been tested with:
+
 - Real-time search functionality
 - Clear search functionality
 - Integration with existing filtering (tags, feeds)

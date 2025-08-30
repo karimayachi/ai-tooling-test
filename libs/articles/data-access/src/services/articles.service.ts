@@ -41,31 +41,34 @@ export class ArticlesService {
   query(config: ArticlesListConfig): Observable<{ articles: Article[]; articlesCount: number }> {
     // Extract search from filters for client-side filtering
     const { search, ...apiFilters } = config.filters;
-    
-    return this.apiService.get<{ articles: Article[]; articlesCount: number }>(
-      '/articles' + (config.type === 'FEED' ? '/feed' : ''),
-      this.toHttpParams(apiFilters),
-    ).pipe(
-      map(response => {
-        // If no search term, return original response
-        if (!search || search.trim() === '') {
-          return response;
-        }
-        
-        // Filter articles by body text content (client-side)
-        const searchTerm = search.toLowerCase().trim();
-        const filteredArticles = response.articles.filter(article => 
-          article.body.toLowerCase().includes(searchTerm) ||
-          article.title.toLowerCase().includes(searchTerm) ||
-          article.description.toLowerCase().includes(searchTerm)
-        );
-        
-        return {
-          articles: filteredArticles,
-          articlesCount: filteredArticles.length
-        };
-      })
-    );
+
+    return this.apiService
+      .get<{ articles: Article[]; articlesCount: number }>(
+        '/articles' + (config.type === 'FEED' ? '/feed' : ''),
+        this.toHttpParams(apiFilters),
+      )
+      .pipe(
+        map((response) => {
+          // If no search term, return original response
+          if (!search || search.trim() === '') {
+            return response;
+          }
+
+          // Filter articles by body text content (client-side)
+          const searchTerm = search.toLowerCase().trim();
+          const filteredArticles = response.articles.filter(
+            (article) =>
+              article.body.toLowerCase().includes(searchTerm) ||
+              article.title.toLowerCase().includes(searchTerm) ||
+              article.description.toLowerCase().includes(searchTerm),
+          );
+
+          return {
+            articles: filteredArticles,
+            articlesCount: filteredArticles.length,
+          };
+        }),
+      );
   }
 
   publishArticle(article: CreateArticle): Observable<ArticleResponse> {
