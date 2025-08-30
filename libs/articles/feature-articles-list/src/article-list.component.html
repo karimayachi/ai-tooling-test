@@ -1,5 +1,14 @@
+<!-- Search input to filter articles by body -->
+<div class="search-box" style="margin-bottom: 1rem;">
+  <input
+    type="text"
+    placeholder="Search articles by body"
+    [value]="$searchTerm()"
+    (input)="$searchTerm.set($any($event.target).value)"
+  />
+</div>
 @if (!$isLoading()) {
-  @for (article of $articles(); track article.slug) {
+  @for (article of $filteredArticles(); track article.slug) {
     <cdt-article-list-item
       data-testid="article-list"
       (navigateToArticle)="navigateToArticle($event)"
