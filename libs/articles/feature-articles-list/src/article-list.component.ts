@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal, computed } from '@angular/core';
 import { Router } from '@angular/router';
 import { ArticleListItemComponent } from './article-list-item/article-list-item.component';
 import { PagerComponent } from '@realworld/ui/components';
@@ -16,6 +16,16 @@ export class ArticleListComponent {
 
   $totalPages = this.articlesListStore.totalPages;
   $articles = this.articlesListStore.articles.entities;
+  /** Search term for filtering articles by body text */
+  $searchTerm = signal('');
+  /** Computed list of articles filtered by search term on body text */
+  $filteredArticles = computed(() => {
+    const term = this.$searchTerm().trim().toLowerCase();
+    const list = this.$articles();
+    return term
+      ? list.filter(article => article.body.toLowerCase().includes(term))
+      : list;
+  });
   $listConfig = this.articlesListStore.listConfig;
   $isLoading = this.articlesListStore.getArticlesLoading;
 
