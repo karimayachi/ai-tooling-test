@@ -7,6 +7,7 @@ This PR adds a comprehensive search functionality that allows users to search ar
 ## 🚀 Features
 
 ### ✨ New Search Capabilities
+
 - **Full-text search**: Search through article body, title, and description
 - **Real-time search**: Auto-search with 500ms debounce for optimal performance
 - **Clean UI**: Intuitive search box with search and clear buttons
@@ -16,18 +17,21 @@ This PR adds a comprehensive search functionality that allows users to search ar
 ### 🏗️ Technical Implementation
 
 #### New Components
+
 - `SearchBoxComponent` in `libs/ui/components/src/search-box/`
   - Debounced input with RxJS for performance
   - Signal-based state management
   - Accessible and responsive design
   - Search and clear functionality
 
-#### Enhanced Models & Services  
+#### Enhanced Models & Services
+
 - Added `search?: string` to the `Filters` interface
 - Enhanced `ArticlesService.query()` with client-side search filtering
 - Added `setSearchQuery()` method to `ArticlesListStore`
 
 #### UI/UX Improvements
+
 - Search section integrated above feed toggles
 - Responsive search box design
 - Clear visual indication of active search
@@ -36,6 +40,7 @@ This PR adds a comprehensive search functionality that allows users to search ar
 ## 🔧 Changes Made
 
 ### Modified Files
+
 - `libs/articles/data-access/src/models/articles-list.model.ts` - Added search field to Filters
 - `libs/articles/data-access/src/services/articles.service.ts` - Added client-side search filtering
 - `libs/articles/data-access/src/articles-list.store.ts` - Added search state management
@@ -45,6 +50,7 @@ This PR adds a comprehensive search functionality that allows users to search ar
 - `libs/ui/components/src/index.ts` - Exported new SearchBoxComponent
 
 ### New Files
+
 - `libs/ui/components/src/search-box/search-box.component.ts` - New search component
 - `SEARCH_FEATURE.md` - Comprehensive feature documentation
 
@@ -63,6 +69,7 @@ This PR adds a comprehensive search functionality that allows users to search ar
 The search functionality is now live and can be tested at `http://localhost:4200/` when running the development server.
 
 ### Key Features Demonstrated:
+
 1. Search box appears above the feed toggles
 2. Real-time search with debounced input
 3. Visual feedback showing active search term
