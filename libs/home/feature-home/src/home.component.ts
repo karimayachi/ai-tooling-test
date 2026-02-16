@@ -3,6 +3,7 @@ import { ArticlesListStore, ListType, articlesListInitialState } from '@realworl
 import { NgClass } from '@angular/common';
 import { TagsListComponent } from './tags-list/tags-list.component';
 import { ArticleListComponent } from '@realworld/articles/feature-articles-list/src';
+import { SearchBoxComponent } from '@realworld/ui/components';
 import { HomeStore } from './home.store';
 
 import { AuthStore } from '@realworld/auth/data-access';
@@ -11,7 +12,7 @@ import { AuthStore } from '@realworld/auth/data-access';
   selector: 'cdt-home',
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css'],
-  imports: [NgClass, TagsListComponent, ArticleListComponent],
+  imports: [NgClass, TagsListComponent, ArticleListComponent, SearchBoxComponent],
   providers: [HomeStore],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -51,5 +52,14 @@ export class HomeComponent {
       },
     });
     this.articlesListStore.loadArticles(this.$listConfig());
+  }
+
+  onSearch(searchQuery: string) {
+    this.articlesListStore.setSearchQuery(searchQuery);
+    this.articlesListStore.loadArticles(this.$listConfig());
+  }
+
+  onClearSearch() {
+    this.onSearch('');
   }
 }

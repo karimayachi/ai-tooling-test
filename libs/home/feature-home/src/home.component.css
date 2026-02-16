@@ -5,3 +5,11 @@
 .tag-pill {
   cursor: pointer;
 }
+
+.search-section {
+  margin-bottom: 1rem;
+}
+
+.search-section .search-box {
+  max-width: 100%;
+}

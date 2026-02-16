@@ -97,6 +97,19 @@ export const ArticlesListStore = signalStore(
       };
       patchState(store, { listConfig });
     },
+    setSearchQuery: (searchQuery: string) => {
+      const filters = {
+        ...store.listConfig.filters(),
+        search: searchQuery || undefined,
+        offset: 0, // Reset to first page when searching
+      };
+      const listConfig: ArticlesListConfig = {
+        ...store.listConfig(),
+        currentPage: 1,
+        filters,
+      };
+      patchState(store, { listConfig });
+    },
   })),
   withCallState({ collection: 'getArticles' }),
 );
@@ -105,7 +118,7 @@ function replaceArticle(articles: Articles, payload: Article): Articles {
   const articleIndex = articles.entities.findIndex((a) => a.slug === payload.slug);
   const entities = [
     ...articles.entities.slice(0, articleIndex),
-    Object.assign({}, articles.entities[articleIndex], payload),
+    { ...articles.entities[articleIndex], ...payload },
     ...articles.entities.slice(articleIndex + 1),
   ];
   return { ...articles, entities };
